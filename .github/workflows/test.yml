@@ -1,0 +1,25 @@
+name: Test CVE Main Functions 
+
+"on":
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  test:
+    runs-on: ubuntu-latest 
+    container:
+      image: go:1.20.5 
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Set up Go
+        uses: actions/setup-go@v4
+        with:
+          go-version: 1.20.5
+
+      - name: Run tests
+        run: go test ./...
+      - name: Run static analysis
+        run: go vet ./...

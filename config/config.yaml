@@ -1,5 +1,5 @@
 db:
-  name: cves
+  name: cves2
   host: localhost
   port: 5432
   user: test_user
@@ -21,3 +21,12 @@ redis:
 swagger:
   username: swaggerAdminUser
   password: swaggerAdminPassword@#@$@223
+nvd:
+  api_key: 3dcdc153-710c-48ca-ac39-a98a32fa8ada
+  start_year: 1999
+  base_url: https://services.nvd.nist.gov/rest/json/cves/2.0
+  page_size: 2000
+  max_retries: 5
+  timeout: 60s
+  interval: 60m
+
